@@ -3,6 +3,8 @@ package com.supplychain.security;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.AuthenticationProvider;
+import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
 import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
@@ -17,48 +19,46 @@ import com.supplychain.security.jwt.AuthEntryPointJwt;
 import com.supplychain.security.jwt.JwtTokenFilter;
 import com.supplychain.starter.repository.UserCredentialsQueryService;
 
+import lombok.RequiredArgsConstructor;
+
 @Configuration
 @EnableWebSecurity(debug = true)
 @EnableMethodSecurity
+@RequiredArgsConstructor
 public class SecurityConfig {
 
     private final UserCredentialsQueryService userCredentialsQueryService;
     private final AuthEntryPointJwt unauthorizedHandler;
     private final JwtTokenFilter jwtTokenFilter;
 
-    public SecurityConfig(UserCredentialsQueryService userCredentialsQueryService,
-                          AuthEntryPointJwt unauthorizedHandler,
-                          JwtTokenFilter jwtTokenFilter) {
-        this.userCredentialsQueryService = userCredentialsQueryService;
-        this.unauthorizedHandler = unauthorizedHandler;
-        this.jwtTokenFilter = jwtTokenFilter;
+    @Bean
+    PasswordEncoder passwordEncoder() {
+	return new BCryptPasswordEncoder();
     }
 
+    // AuthenticationProvider برای UserDetailsService و PasswordEncoder
     @Bean
-    public PasswordEncoder passwordEncoder() {
-        return new BCryptPasswordEncoder();
+    AuthenticationProvider authenticationProvider() {
+	DaoAuthenticationProvider provider = new DaoAuthenticationProvider(userCredentialsQueryService);
+	provider.setPasswordEncoder(passwordEncoder());
+	return provider;
     }
 
+    // AuthenticationManager بر اساس AuthenticationProvider
     @Bean
-    public AuthenticationManager authenticationManager(AuthenticationConfiguration authConfig) throws Exception {
-        return authConfig.getAuthenticationManager();
+    AuthenticationManager authenticationManager(AuthenticationConfiguration config) throws Exception {
+	return config.getAuthenticationManager();
     }
 
+    // SecurityFilterChain بدون متدهای deprecated
     @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
-        http.cors().and().csrf().disable()
-            .exceptionHandling()
-                .authenticationEntryPoint(unauthorizedHandler)
-            .and()
-            .sessionManagement()
-                .sessionCreationPolicy(SessionCreationPolicy.STATELESS)
-            .and()
-            .authorizeHttpRequests(auth -> auth
-                .requestMatchers("/authentication/login").permitAll()
-                .anyRequest().authenticated()
-            )
-            .addFilterBefore(jwtTokenFilter, UsernamePasswordAuthenticationFilter.class);
-
-        return http.build();
+    SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+	return http.cors(cors -> cors.disable()).csrf(csrf -> csrf.disable())
+		.exceptionHandling(ex -> ex.authenticationEntryPoint(unauthorizedHandler))
+		.sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+		.authorizeHttpRequests(
+			auth -> auth.requestMatchers("/authentication/login").permitAll().anyRequest().authenticated())
+		.authenticationProvider(authenticationProvider())
+		.addFilterBefore(jwtTokenFilter, UsernamePasswordAuthenticationFilter.class).build();
     }
 }
