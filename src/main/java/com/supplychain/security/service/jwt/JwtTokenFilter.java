@@ -1,4 +1,4 @@
-package com.supplychain.security.jwt;
+package com.supplychain.security.service.jwt;
 
 import java.io.IOException;
 
@@ -8,7 +8,7 @@ import org.springframework.security.web.authentication.WebAuthenticationDetailsS
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 
-import com.supplychain.security.exception.SecurityRunTimeException;
+import com.supplychain.security.service.exception.SecurityRunTimeException;
 import com.supplychain.starter.model.UserCredentialsEntity;
 import com.supplychain.starter.repository.UserCredentialsQueryService;
 

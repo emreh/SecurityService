@@ -1,4 +1,4 @@
-package com.supplychain.security;
+package com.supplychain.security.service;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -15,8 +15,8 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
-import com.supplychain.security.jwt.AuthEntryPointJwt;
-import com.supplychain.security.jwt.JwtTokenFilter;
+import com.supplychain.security.service.jwt.AuthEntryPointJwt;
+import com.supplychain.security.service.jwt.JwtTokenFilter;
 import com.supplychain.starter.repository.UserCredentialsQueryService;
 
 import lombok.RequiredArgsConstructor;

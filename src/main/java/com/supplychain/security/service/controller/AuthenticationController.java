@@ -1,4 +1,4 @@
-package com.supplychain.security.controller;
+package com.supplychain.security.service.controller;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -9,8 +9,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.supplychain.security.dto.AuthenticationRequestDTO;
-import com.supplychain.security.manager.SecurityAuthenticationManager;
+import com.supplychain.security.service.dto.AuthenticationRequestDTO;
+import com.supplychain.security.service.manager.SecurityAuthenticationManager;
 
 import lombok.RequiredArgsConstructor;
 

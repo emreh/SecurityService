@@ -1,10 +1,10 @@
-package com.supplychain.security.jwt;
+package com.supplychain.security.service.jwt;
 
 import org.apache.logging.log4j.util.Strings;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 
-import com.supplychain.security.exception.SecurityRunTimeException;
+import com.supplychain.security.service.exception.SecurityRunTimeException;
 
 @Component
 public class SecurityUtil {

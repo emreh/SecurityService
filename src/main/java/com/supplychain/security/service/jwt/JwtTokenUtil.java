@@ -1,4 +1,4 @@
-package com.supplychain.security.jwt;
+package com.supplychain.security.service.jwt;
 
 import java.util.Date;
 

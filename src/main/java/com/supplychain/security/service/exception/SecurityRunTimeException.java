@@ -1,4 +1,4 @@
-package com.supplychain.security.exception;
+package com.supplychain.security.service.exception;
 
 public class SecurityRunTimeException extends RuntimeException {
 

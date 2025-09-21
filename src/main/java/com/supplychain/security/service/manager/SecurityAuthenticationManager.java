@@ -1,4 +1,4 @@
-package com.supplychain.security.manager;
+package com.supplychain.security.service.manager;
 
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.BadCredentialsException;
@@ -6,10 +6,10 @@ import org.springframework.security.authentication.UsernamePasswordAuthenticatio
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Service;
 
-import com.supplychain.security.dto.AuthenticationRequestDTO;
-import com.supplychain.security.dto.AuthenticationResponseDTO;
-import com.supplychain.security.exception.SecurityRunTimeException;
-import com.supplychain.security.jwt.JwtTokenUtil;
+import com.supplychain.security.service.dto.AuthenticationRequestDTO;
+import com.supplychain.security.service.dto.AuthenticationResponseDTO;
+import com.supplychain.security.service.exception.SecurityRunTimeException;
+import com.supplychain.security.service.jwt.JwtTokenUtil;
 import com.supplychain.starter.model.UserCredentialsEntity;
 
 import lombok.RequiredArgsConstructor;

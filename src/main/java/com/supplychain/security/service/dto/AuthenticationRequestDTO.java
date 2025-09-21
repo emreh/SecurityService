@@ -1,4 +1,4 @@
-package com.supplychain.security.dto;
+package com.supplychain.security.service.dto;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;
