@@ -10,8 +10,8 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.supplychain.starter.mapper.UserRoleEntityToDTOMapper;
-import com.supplychain.starter.model.UserCredentialsEntity;
+import com.supplychain.domain.oriented.role.mapper.UserRoleEntityToDTOMapper;
+import com.supplychain.domain.oriented.user.entity.UserCredentialsEntity;
 
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
@@ -48,7 +48,7 @@ public class JwtTokenUtil {
 	try {
 	    ObjectMapper objectMapper = new ObjectMapper();
 	    rolesJson = objectMapper
-		    .writeValueAsString(userRoleEntityToDTOMapper.convertToDTOSetToList(user.getRoleSet()));
+		    .writeValueAsString(userRoleEntityToDTOMapper.convertToDtoSetToList(user.getRoleSet()));
 	} catch (Exception e) {
 	    LOGGER.error("Error serializing roles", e);
 	}

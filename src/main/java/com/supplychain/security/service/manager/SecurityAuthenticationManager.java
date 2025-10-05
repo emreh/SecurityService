@@ -6,11 +6,11 @@ import org.springframework.security.authentication.UsernamePasswordAuthenticatio
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Service;
 
+import com.supplychain.domain.oriented.user.entity.UserCredentialsEntity;
 import com.supplychain.security.service.dto.AuthenticationRequestDTO;
 import com.supplychain.security.service.dto.AuthenticationResponseDTO;
 import com.supplychain.security.service.exception.SecurityRunTimeException;
 import com.supplychain.security.service.jwt.JwtTokenUtil;
-import com.supplychain.starter.model.UserCredentialsEntity;
 
 import lombok.RequiredArgsConstructor;
 

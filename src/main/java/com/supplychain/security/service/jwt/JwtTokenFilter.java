@@ -8,9 +8,9 @@ import org.springframework.security.web.authentication.WebAuthenticationDetailsS
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 
+import com.supplychain.domain.oriented.user.entity.UserCredentialsEntity;
+import com.supplychain.domain.oriented.user.persistance.UserCredentialsQueryService;
 import com.supplychain.security.service.exception.SecurityRunTimeException;
-import com.supplychain.starter.model.UserCredentialsEntity;
-import com.supplychain.starter.repository.UserCredentialsQueryService;
 
 import io.jsonwebtoken.Claims;
 import jakarta.servlet.FilterChain;
@@ -59,9 +59,10 @@ public class JwtTokenFilter extends OncePerRequestFilter {
     private UserCredentialsEntity getUserDetails(String token) {
 	Claims claims = jwtUtil.parseClaims(token);
 	String[] subjectParts = claims.getSubject().split(",");
-	if (subjectParts.length < 2) {
+
+	if (subjectParts.length < 2)
 	    throw new SecurityRunTimeException("Invalid JWT subject format");
-	}
+
 	return userCredentialsQueryService.loadUserByUsername(subjectParts[1]);
     }
 }

@@ -15,9 +15,9 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
+import com.supplychain.domain.oriented.user.persistance.UserCredentialsQueryService;
 import com.supplychain.security.service.jwt.AuthEntryPointJwt;
 import com.supplychain.security.service.jwt.JwtTokenFilter;
-import com.supplychain.starter.repository.UserCredentialsQueryService;
 
 import lombok.RequiredArgsConstructor;
 
@@ -39,9 +39,15 @@ public class SecurityConfig {
     // AuthenticationProvider برای UserDetailsService و PasswordEncoder
     @Bean
     AuthenticationProvider authenticationProvider() {
-	DaoAuthenticationProvider provider = new DaoAuthenticationProvider(userCredentialsQueryService);
+	DaoAuthenticationProvider provider = new DaoAuthenticationProvider();
+	provider.setUserDetailsService(userCredentialsQueryService);
 	provider.setPasswordEncoder(passwordEncoder());
 	return provider;
+	// For Spring Boot 4
+//	return DaoAuthenticationProvider.builder()
+//	        .userDetailsService(userCredentialsQueryService)
+//	        .passwordEncoder(passwordEncoder())
+//	        .build();
     }
 
     // AuthenticationManager بر اساس AuthenticationProvider
@@ -50,7 +56,6 @@ public class SecurityConfig {
 	return config.getAuthenticationManager();
     }
 
-    // SecurityFilterChain بدون متدهای deprecated
     @Bean
     SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
 	return http.cors(cors -> cors.disable()).csrf(csrf -> csrf.disable())
